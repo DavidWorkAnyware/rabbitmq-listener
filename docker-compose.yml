@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  listener:
+    build: .
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_QUEUE: default
+      API_ENDPOINT: http://sail/api/event-dispatch
+    networks:
+      - shared-net
+networks:
+  shared:
+    name: shared-net
+    driver: bridge
